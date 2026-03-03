@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="purchaseorderoverview.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable">
+
+    <Page title="Smart Products">
+
+        <content>
+
+            
+            <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+                entitySet="Products"
+                persistencyKey="SFBProducts"
+                useToolbar="true"
+                liveMode="true" />
+
+        
+            <smartTable:SmartTable
+                id="smartTable"
+                entitySet="Products"
+                smartFilterId="smartFilterBar"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                useTablePersonalisation="true"
+                showRowCount="true"
+                enableAutoBinding="true"
+                persistencyKey="STProducts"
+                initiallyVisibleFields="ProductID,ProductName,UnitPrice,UnitsInStock,QuantityPerUnit,Discontinued"
+                beforeRebindTable="onBeforeRebindTable">
+
+            </smartTable:SmartTable>
+
+        </content>
+    </Page>
+</mvc:View>
